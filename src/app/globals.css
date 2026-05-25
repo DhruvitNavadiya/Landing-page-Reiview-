@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-main: #F8FAFC;
+  --color-bg-secondary: #EEF4FF;
+  --color-bg-warm: #FFF8ED;
+
+  --color-primary: #1D4ED8;
+  --color-primary-dark: #0F172A;
+  --color-accent-cyan: #38BDF8;
+  --color-accent-indigo: #4F46E5;
+  --color-accent-gold: #D6A85C;
+  --color-success: #16A34A;
+
+  --color-text-main: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+
+  --color-border: #E2E8F0;
+  --color-border-blue: #BFDBFE;
+
+  --shadow-card: 0 18px 60px rgba(15, 23, 42, 0.08);
+  --shadow-card-strong: 0 24px 80px rgba(15, 23, 42, 0.14);
+}
+
+@theme {
+  --color-bg-main: var(--color-bg-main);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-warm: var(--color-bg-warm);
+
+  --color-primary-blue: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-accent-cyan: var(--color-accent-cyan);
+  --color-accent-indigo: var(--color-accent-indigo);
+  --color-accent-gold: var(--color-accent-gold);
+  --color-success-green: var(--color-success);
+
+  --color-text-main: var(--color-text-main);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border-default: var(--color-border);
+  --color-border-blue: var(--color-border-blue);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-strong: var(--shadow-card-strong);
+  
+  --font-sans: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-space: var(--font-space-grotesk), monospace;
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Utilities */
+@utility premium-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  @media (max-width: 768px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@utility section-spacing {
+  padding-top: 110px;
+  padding-bottom: 110px;
+  @media (max-width: 1024px) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  @media (max-width: 640px) {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+@utility white-premium-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility light-glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+@utility blue-cyan-glow {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.15) 0%, rgba(29, 78, 216, 0.05) 50%, transparent 100%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Background grid utility */
+.animated-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 60%, transparent 100%);
+}
+
+/* Custom styles for animations */
+.char-reveal {
+  overflow: hidden;
+  display: inline-block;
+}
+
+/* GPU acceleration for heavy blurs & glowing elements to prevent scroll lag */
+.gpu-accelerated-glow {
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
